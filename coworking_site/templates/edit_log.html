@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Редактирование лога #{{ log['id'] }}</h2>
+<form method="POST" style="background: var(--panel-bg); padding: 20px; border-radius: 8px; border: 1px solid var(--border);">
+    <label style="color: #888;">Уровень:</label>
+    <select name="level">
+        <option value="INFO" {% if log['level'] == 'INFO' %}selected{% endif %}>INFO</option>
+        <option value="WARNING" {% if log['level'] == 'WARNING' %}selected{% endif %}>WARNING</option>
+        <option value="ERROR" {% if log['level'] == 'ERROR' %}selected{% endif %}>ERROR</option>
+    </select>
+    
+    <label style="color: #888;">Сообщение:</label>
+    <textarea name="message" rows="4" required style="resize: vertical;">{{ log['message'] }}</textarea>
+    
+    <button type="submit" style="margin-top: 10px;">Сохранить изменения</button>
+    <a href="{{ url_for('index') }}" style="text-align: center; color: #888; margin-top: 10px; text-decoration: none;">Отмена</a>
+</form>
+{% endblock %}

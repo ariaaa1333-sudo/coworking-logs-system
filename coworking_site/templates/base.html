@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>LogSystem | Панель управления</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if session.user_id %}
+    <nav>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <a href="{{ url_for('index') }}">Журнал</a>
+            <a href="{{ url_for('calc') }}">Калькулятор</a>
+            {% if session.role == 'Администратор' %}
+                <a href="{{ url_for('servers') }}">Серверы</a>
+            {% endif %}
+        </div>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <span style="color: #888; font-size: 0.9em;">{{ session.role }}</span>
+            <a href="{{ url_for('logout') }}" style="color: #ef4444;">Выход</a>
+        </div>
+    </nav>
+    {% endif %}
+    
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <ul class="flashes {{ category }}"><li>{{ message }}</li></ul>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

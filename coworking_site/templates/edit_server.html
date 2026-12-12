@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Редактирование сервера #{{ server['id'] }}</h2>
+<form method="POST" style="background: var(--panel-bg); padding: 20px; border-radius: 8px; border: 1px solid var(--border);">
+    <label style="color: #888;">Имя сервера:</label>
+    <input type="text" name="name" value="{{ server['name'] }}" required>
+    
+    <label style="color: #888;">IP-адрес:</label>
+    <input type="text" name="ip" value="{{ server['ip'] }}" required>
+    
+    <label style="color: #888;">Операционная система:</label>
+    <input type="text" name="os" value="{{ server['os'] }}" required>
+    
+    <button type="submit" style="margin-top: 10px;">Сохранить изменения</button>
+    <a href="{{ url_for('servers') }}" style="text-align: center; color: #888; margin-top: 10px; text-decoration: none;">Отмена</a>
+</form>
+{% endblock %}

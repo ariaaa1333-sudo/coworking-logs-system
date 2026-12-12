@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <h2>Журнал событий</h2>
+    {% if session.role == 'Администратор' %}
+    <a href="{{ url_for('add_random_log') }}" class="btn">Добавить событие</a>
+    {% endif %}
+</div>
+
+<div class="stats-bar">
+    <div>Всего логов: <span>{{ total_logs }}</span></div>
+    <div>Ошибок: <span style="color: var(--danger);">{{ errors_count }}</span></div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th><a href="{{ url_for('index', sort='id', order='desc' if current_sort == 'id' and current_order == 'asc' else 'asc') }}">ID {% if current_sort == 'id' %}{{ '↑' if current_order == 'asc' else '↓' }}{% endif %}</a></th>
+            <th><a href="{{ url_for('index', sort='name', order='desc' if current_sort == 'name' and current_order == 'asc' else 'asc') }}">Сервер {% if current_sort == 'name' %}{{ '↑' if current_order == 'asc' else '↓' }}{% endif %}</a></th>
+            <th><a href="{{ url_for('index', sort='log_time', order='desc' if current_sort == 'log_time' and current_order == 'asc' else 'asc') }}">Время {% if current_sort == 'log_time' %}{{ '↑' if current_order == 'asc' else '↓' }}{% endif %}</a></th>
+            <th><a href="{{ url_for('index', sort='level', order='desc' if current_sort == 'level' and current_order == 'asc' else 'asc') }}">Уровень {% if current_sort == 'level' %}{{ '↑' if current_order == 'asc' else '↓' }}{% endif %}</a></th>
+            <th>Сообщение</th>
+            <th><a href="{{ url_for('index', sort='is_read', order='desc' if current_sort == 'is_read' and current_order == 'asc' else 'asc') }}">Статус {% if current_sort == 'is_read' %}{{ '↑' if current_order == 'asc' else '↓' }}{% endif %}</a></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+        <tr>
+            <td style="color: var(--text-muted);">{{ log['id'] }}</td>
+            <td>{{ log['name'] }}</td>
+            <td style="color: var(--text-muted);">{{ log['log_time'] }}</td>
+            <td class="level-{{ log['level'] }}">{{ log['level'] }}</td>
+            <td>{{ log['message'] }}</td>
+            <td>
+                {% if log['is_read'] == 1 %}
+                    <span class="status-read">Прочитано</span>
+                {% else %}
+                    <span class="status-new">Новое</span>
+                {% endif %}
+            </td>
+            <td style="text-align: right; white-space: nowrap;">
+                {% if log['is_read'] == 0 %}
+                    <a href="{{ url_for('mark_read', id=log['id']) }}" class="btn btn-sm" title="Отметить">Отметить</a>
+                {% endif %}
+                {% if session.role == 'Администратор' %}
+                    <a href="{{ url_for('edit_log', id=log['id']) }}" class="btn btn-sm" title="Изменить">Изм.</a>
+                    <a href="{{ url_for('delete_log', id=log['id']) }}" class="btn btn-sm btn-danger" onclick="return confirm('Удалить?')" title="Удалить">Удал.</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
